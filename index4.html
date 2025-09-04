@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE - Premium Lifestyle Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // About Modal Functions
+        function openAboutModal() {
+            const modal = document.getElementById('about-modal');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+        function closeAboutModal() {
+            const modal = document.getElementById('about-modal');
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+        // Impressum Modal Functions
+        function openImpressumModal() {
+            const modal = document.getElementById('impressum-modal');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+        function closeImpressumModal() {
+            const modal = document.getElementById('impressum-modal');
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+                    },
+                    animation: {
+                        'cart-bounce': 'cart-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+                        'slide-down': 'slide-down 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'slide-up': 'slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'scale-in': 'scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'scale-out': 'scale-out 0.3s cubic-bezier(0.4, 0, 1, 1)',
+                        'fade-in': 'fade-in 0.4s ease-out',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Replaced transform scaling with proper responsive sizing using rem units and viewport-based scaling */
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px; /* Base font size reduction for tablets */
+            }
+            
+            .container, .max-w-7xl, .max-w-6xl, .max-w-4xl {
+                max-width: 100% !important;
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            
+            /* Reduce spacing proportionally */
+            .space-y-8 > * + * { margin-top: 1.5rem !important; }
+            .space-y-6 > * + * { margin-top: 1.25rem !important; }
+            .space-y-4 > * + * { margin-top: 0.875rem !important; }
+            .gap-8 { gap: 1.5rem !important; }
+            .gap-6 { gap: 1.25rem !important; }
+            .gap-4 { gap: 0.875rem !important; }
+            
+            /* Scale padding and margins */
+            .p-8 { padding: 1.5rem !important; }
+            .p-6 { padding: 1.25rem !important; }
+            .p-4 { padding: 0.875rem !important; }
+            .py-8 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+            .py-6 { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+            .px-8 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+            .px-6 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 12px; /* Further font size reduction for phones */
+            }
+            
+            /* Further reduce spacing for phones */
+            .space-y-8 > * + * { margin-top: 1rem !important; }
+            .space-y-6 > * + * { margin-top: 0.875rem !important; }
+            .space-y-4 > * + * { margin-top: 0.75rem !important; }
+            .gap-8 { gap: 1rem !important; }
+            .gap-6 { gap: 0.875rem !important; }
+            .gap-4 { gap: 0.75rem !important; }
+            
+            .p-8 { padding: 1rem !important; }
+            .p-6 { padding: 0.875rem !important; }
+            .p-4 { padding: 0.75rem !important; }
+            .py-8 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+            .py-6 { padding-top: 0.875rem !important; padding-bottom: 0.875rem !important; }
+            .px-8 { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .px-6 { padding-left: 0.875rem !important; padding-right: 0.875rem !important; }
+        }
+
+        /* Force 2-column grid on mobile for product cards */
+        @media (max-width: 768px) {
+            #products-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 1rem !important;
+            }
+        }
+
+        /* Keep hero buttons side by side on mobile */
+        @media (max-width: 640px) {
+            .hero-buttons {
+                display: flex !important;
+                flex-direction: row !important;
+                gap: 0.75rem !important;
+            }
+            
+            .hero-buttons > * {
+                flex: 1;
+                min-width: 0;
+                font-size: 0.9rem !important;
+                padding: 0.75rem 1rem !important;
+            }
+        }
+
+        @keyframes cart-bounce {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(0.95); }
+            75% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slide-down {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slide-up {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes scale-out {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+            }
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .overflow-y-auto::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .overflow-y-auto::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .overflow-y-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .backdrop {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+        }
+
+        .backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease-in-out;
+            opacity: 0;
+        }
+
+        .mobile-menu.open {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .news-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .soft-glow {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);
+        }
+
+        .soft-glow:hover {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+        }
+
+        .product-modal, .news-modal { /* Added .news-modal here */
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-modal.open, .news-modal.open { /* Added .news-modal.open here */
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .cart-item-enter {
+            animation: cart-item-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cart-item-enter {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .add-to-cart-success {
+            animation: add-to-cart-success 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes add-to-cart-success {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); background-color: #006b30; }
+            100% { transform: scale(1); }
+        }
+
+        .hamburger-line {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .hamburger-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .nav-link-underline {
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-link-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #f59e0b; /* amber-500 */
+            transform-origin: bottom right;
+            transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        .nav-link-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white">
+    <!-- About Modal -->
+    <div id="about-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm transition-all duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-8 relative animate-fade-in soft-glow border border-slate-100">
+            <button onclick="closeAboutModal()" class="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-amber-100 transition-all shadow">
+                <svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="flex items-center mb-6">
+                <svg class="h-10 w-10 text-amber-500 mr-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
+                <h2 class="text-2xl font-bold text-slate-800">Über LUXE</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"></path>
+                        <path d="M2 12c0-5.52 4.48-10 10-10s10 4.48 10 10-4.48 10-10 10S2 17.52 2 12z"></path>
+                    </svg>
+                    <div>
+                        <span class="font-semibold text-slate-800">Premium Lifestyle</span><br>
+                        Höchste Ansprüche an Qualität und Design
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 17v-6a4 4 0 014-4h10a4 4 0 014 4v6"></path>
+                        <path d="M16 21v-2a4 4 0 00-8 0v2"></path>
+                    </svg>
+                    <div>
+                        <span class="font-semibold text-slate-800">Kundenzufriedenheit</span><br>
+                        Transparenz, Nachhaltigkeit und Service
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 20h9"></path>
+                        <path d="M12 4v16"></path>
+                    </svg>
+                    <div>
+                        <span class="font-semibold text-slate-800">Innovation & Stil</span><br>
+                        Einzigartiges Einkaufserlebnis und Kollektion
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 text-xs text-slate-400 text-center">Stand: August 2025</div>
+        </div>
+    </div>
+    <!-- Impressum Modal -->
+    <div id="impressum-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm transition-all duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-8 relative animate-fade-in soft-glow border border-slate-100">
+            <button onclick="closeImpressumModal()" class="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-amber-100 transition-all shadow">
+                <svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="flex items-center mb-6">
+                <svg class="h-10 w-10 text-amber-500 mr-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <h2 class="text-2xl font-bold text-slate-800">Impressum</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M16 8a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                        <path d="M8 14v2a4 4 0 004 4h4"></path>
+                    </svg>
+                    <div>
+                        <span class="font-semibold text-slate-800">LUXE Webshop</span><br>
+                        Inhaber: Max Mustermann
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M17 20h5v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2h5"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <div>
+                        Musterstraße 1, 12345 Musterstadt, Deutschland
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M22 12h-4l-3 9-4-16-3 7H2"></path>
+                    </svg>
+                    <div>
+                        Umsatzsteuer-ID: DE123456789
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 10a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        Verantwortlich für den Inhalt: Max Mustermann
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <svg class="h-6 w-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"></path>
+                    </svg>
+                    <div>
+                        <span class="font-semibold text-slate-800">Kontakt:</span> 01234 / 567890<br>
+                        <span class="font-semibold text-slate-800">Email:</span> info@luxeshop.de
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 text-xs text-slate-400 text-center">Stand: August 2025</div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50 mobile-scale-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-slate-800">LUXE</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-slate-700 hover:text-slate-900 transition-colors duration-200 font-medium nav-link-underline">Home</a>
+                    <a href="#products" class="text-slate-700 hover:text-slate-900 transition-colors duration-200 font-medium nav-link-underline">Products</a>
+                    <a href="#" class="text-slate-700 hover:text-slate-900 transition-colors duration-200 font-medium nav-link-underline" onclick="openAboutModal(); return false;">About</a>
+                    <a href="#" class="text-slate-700 hover:text-slate-900 transition-colors duration-200 font-medium nav-link-underline">Contact</a>
+                </nav>
+
+                <!-- Right side icons -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-slate-700 hover:text-slate-900 transition-colors duration-200">
+                        <svg class="h-6 w-6 font-bold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <button class="p-2 text-slate-700 hover:text-slate-900 transition-colors duration-200">
+                        <svg class="h-6 w-6 font-bold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <button id="cart-button" class="relative p-2 text-slate-700 hover:text-slate-900 transition-all duration-300 hover:scale-110">
+                        <svg class="h-6 w-6 font-bold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-amber-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                    </button>
+
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-button" class="md:hidden p-2 text-slate-700 hover:text-slate-900 transition-colors duration-200">
+                        <div class="w-6 h-6 flex flex-col justify-center items-center">
+                            <span class="hamburger-line w-6 h-0.5 bg-current mb-1"></span>
+                            <span class="hamburger-line w-6 h-0.5 bg-current mb-1"></span>
+                            <span class="hamburger-line w-6 h-0.5 bg-current"></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-t border-slate-200">
+                <nav class="flex flex-col py-4">
+                    <a href="#" class="text-slate-700 hover:text-amber-600 hover:bg-slate-50 transition-all duration-300 font-medium px-6 py-3 flex items-center" onclick="openAboutModal(); return false;">
+                        <svg class="h-5 w-5 mr-3 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        Home
+                    </a>
+                    <a href="#products" class="text-slate-700 hover:text-amber-600 hover:bg-slate-50 transition-all duration-300 font-medium px-6 py-3 flex items-center">
+                        <svg class="h-5 w-5 mr-3 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                        Products
+                    </a>
+                    <a href="#" class="text-slate-700 hover:text-amber-600 hover:bg-slate-50 transition-all duration-300 font-medium px-6 py-3 flex items-center">
+                        <svg class="h-5 w-5 mr-3 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        About
+                    </a>
+                    <a href="#" class="text-slate-700 hover:text-amber-600 hover:bg-slate-50 transition-all duration-300 font-medium px-6 py-3 flex items-center">
+                        <svg class="h-5 w-5 mr-3 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Contact
+                    </a>
+                    <a href="#" class="text-slate-700 hover:text-amber-600 hover:bg-slate-50 transition-all duration-300 font-medium px-6 py-3 flex items-center" onclick="openImpressumModal(); return false;">
+                        <svg class="h-5 w-5 mr-3 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Legal
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-20 md:py-32 overflow-hidden mobile-scale-hero">
+        <!-- Background decoration -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-amber-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+            <div class="absolute top-40 right-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-6">
+                    <svg class="h-8 w-8 text-amber-400 mr-2 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    <span class="text-amber-400 font-semibold text-lg tracking-wide">PREMIUM COLLECTION</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    Discover
+                    <span class="block bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+                        Excellence
+                    </span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Curated luxury products that define sophistication and quality. 
+                    Experience the finest in modern design and craftsmanship.
+                </p>
+                
+                 
+                <div class="hero-buttons flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#products" class="group bg-amber-500 hover:bg-amber-600 text-slate-900 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl flex items-center justify-center">
+                        Shop Now
+                        <svg class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </a>
+                    <button class="border-2 border-white hover:bg-white hover:text-slate-900 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-slate-50 mobile-scale-cards">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
+                    Featured Products
+                </h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                    Carefully selected premium items that represent the pinnacle of quality and design
+                </p>
+            </div>
+            
+            
+            <div id="products-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="py-20 bg-white mobile-scale">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="flex items-center justify-center mb-4">
+                    <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15"></path>
+                    </svg>
+                    <span class="text-amber-500 font-semibold text-sm tracking-wide uppercase">Latest Updates</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
+                    News & Insights
+                </h2>
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                    Stay informed about our latest collections, sustainability efforts, and behind-the-scenes stories
+                </p>
+            </div>
+            
+            <div class="relative">
+                <!-- Scroll buttons -->
+                <button id="scroll-left" class="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white shadow-lg rounded-full p-3 hover:bg-slate-50 transition-all duration-300 hover:scale-110 opacity-50 hover:opacity-100">
+                    <svg class="h-5 w-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                </button>
+                <button id="scroll-right" class="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white shadow-lg rounded-full p-3 hover:bg-slate-50 transition-all duration-300 hover:scale-110 opacity-50 hover:opacity-100">
+                    <svg class="h-5 w-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="9,18 15,12 9,6"></polyline>
+                    </svg>
+                </button>
+                
+                <!-- News cards container -->
+                <div id="news-container" class="overflow-x-auto scrollbar-hide pb-4" style="scroll-behavior: smooth;">
+                    <div id="news-grid" class="flex space-x-6 px-8">
+                        <!-- News cards will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal Section -->
+    <section id="impressum" class="py-20 bg-slate-50 mobile-scale">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Legal Information</h2>
+                <p class="text-lg text-slate-600">Transparency and trust are fundamental to our business</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Company Information -->
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
+                            <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                            Company Information
+                        </h3>
+                        <div class="space-y-4 text-slate-600">
+                            <div>
+                                <p class="font-semibold text-slate-800">LUXE Premium Products GmbH</p>
+                                <p>Musterstraße 123</p>
+                                <p>10115 Berlin, Germany</p>
+                            </div>
+                            <div>
+                                <p><span class="font-semibold text-slate-800">Phone:</span> +49 30 12345678</p>
+                                <p><span class="font-semibold text-slate-800">Email:</span> info@luxe-premium.com</p>
+                                <p><span class="font-semibold text-slate-800">Web:</span> www.luxe-premium.com</p>
+                            </div>
+                            <div>
+                                <p><span class="font-semibold text-slate-800">Managing Director:</span> Max Mustermann</p>
+                                <p><span class="font-semibold text-slate-800">Commercial Register:</span> HRB 12345 B</p>
+                                <p><span class="font-semibold text-slate-800">VAT ID:</span> DE123456789</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legal Links -->
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
+                            <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Legal Documents
+                        </h3>
+                        <div class="space-y-3">
+                            <a href="#" class="flex items-center p-4 bg-slate-50 hover:bg-amber-50 rounded-xl transition-all duration-300 group">
+                                <svg class="h-5 w-5 text-amber-500 mr-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span class="font-medium text-slate-700 group-hover:text-amber-600 transition-colors duration-300">Terms & Conditions</span>
+                            </a>
+                            <a href="#" class="flex items-center p-4 bg-slate-50 hover:bg-amber-50 rounded-xl transition-all duration-300 group">
+                                <svg class="h-5 w-5 text-amber-500 mr-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                                <span class="font-medium text-slate-700 group-hover:text-amber-600 transition-colors duration-300">Privacy Policy</span>
+                            </a>
+                            <a href="#" class="flex items-center p-4 bg-slate-50 hover:bg-amber-50 rounded-xl transition-all duration-300 group">
+                                <svg class="h-5 w-5 text-amber-500 mr-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                </svg>
+                                <span class="font-medium text-slate-700 group-hover:text-amber-600 transition-colors duration-300">Return Policy</span>
+                            </a>
+                            <a href="#" class="flex items-center p-4 bg-slate-50 hover:bg-amber-50 rounded-xl transition-all duration-300 group">
+                                <svg class="h-5 w-5 text-amber-500 mr-3 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                                <span class="font-medium text-slate-700 group-hover:text-amber-600 transition-colors duration-300">Customer Service</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="mt-12 pt-8 border-t border-slate-200">
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        <span class="font-semibold text-slate-700">Disclaimer:</span> 
+                        All product images are for illustrative purposes only. Actual products may vary slightly from images shown. 
+                        Prices are subject to change without notice. All sales are subject to our terms and conditions. 
+                        LUXE Premium Products GmbH is committed to providing exceptional customer service and high-quality products.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-16 mobile-scale-footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-amber-400">LUXE</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Premium lifestyle products crafted für alle, die Qualität und Design schätzen.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-amber-400 transition-all duration-300 hover:scale-110">
+                            <svg class="h-7 w-7 font-bold" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-amber-400 transition-all duration-300 hover:scale-110">
+                            <svg class="h-7 w-7 font-bold" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-amber-400 transition-all duration-300 hover:scale-110">
+                            <svg class="h-7 w-7 font-bold" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-amber-400 transition-all duration-300 hover:scale-110">
+                            <svg class="h-7 w-7 font-bold" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kontakt & Newsletter -->
+                <div>
+                    <h3 class="text-xl font-bold text-amber-400 mb-4">Kontakt</h3>
+                    <p class="text-slate-300 mb-2">Haben Sie Fragen? Kontaktieren Sie uns gerne:</p>
+                    <ul class="text-slate-400 mb-4">
+                        <li><span class="font-semibold text-white">Email:</span> info@luxeshop.de</li>
+                        <li><span class="font-semibold text-white">Telefon:</span> +49 123 456789</li>
+                        <li><span class="font-semibold text-white">Adresse:</span> Musterstraße 1, 12345 Berlin</li>
+                    </ul>
+                    <form class="mt-4">
+                        <label for="newsletter" class="block text-slate-300 mb-2">Newsletter abonnieren:</label>
+                        <div class="flex">
+                            <input id="newsletter" type="email" placeholder="Ihre Email" class="p-2 rounded-l-lg bg-slate-800 text-white focus:outline-none" required>
+                            <button type="submit" class="bg-amber-500 text-slate-900 px-4 rounded-r-lg font-semibold hover:bg-amber-600 transition-all duration-300">Abonnieren</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Legal Policies -->
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
+                        <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        Legal Policies
+                    </h3>
+                    <div class="space-y-4 text-slate-600">
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Data Protection</h4>
+                            <p class="text-sm leading-relaxed">
+                                We are committed to protecting your privacy and handling your personal data in accordance with GDPR regulations. 
+                                Your data is processed securely and only for the purposes outlined in our privacy policy.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Quality Guarantee</h4>
+                            <p class="text-sm leading-relaxed">
+                                All products come with our premium quality guarantee. We stand behind every item we sell and offer 
+                                comprehensive customer support for any concerns or questions.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800 mb-2">Secure Shopping</h4>
+                            <p class="text-sm leading-relaxed">
+                                Your transactions are protected by industry-standard SSL encryption. We use secure payment processors 
+                                and never store sensitive payment information on our servers.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="mt-8 pt-6 border-t border-slate-200 text-center">
+                <p class="text-slate-500 text-sm">
+                    © 2024 LUXE Premium Products GmbH. All rights reserved. 
+                    <span class="mx-2">•</span>
+                    Made with care in Germany
+                    <span class="mx-2">•</span>
+                    <a href="#impressum" class="hover:text-amber-600 transition-colors duration-300">Legal Information</a>
+                    <a href="#impressum" class="hover:text-amber-600 transition-colors duration-300">Legal Information</a>
+                    <span class="mx-2">•</span>
+                    <a href="#" onclick="openImpressumModal(); return false;" class="hover:text-amber-600 transition-colors duration-300 font-semibold">Impressum</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-backdrop" class="backdrop fixed inset-0 bg-black bg-opacity-50 z-50"></div>
+    <div id="cart-sidebar" class="cart-sidebar fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl">
+        <div class="flex flex-col h-full">
+            <!-- Cart Header -->
+            <div class="flex items-center justify-between p-6 border-b border-slate-200">
+                <div class="flex items-center">
+                    <svg class="h-6 w-6 text-slate-800 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <h2 class="text-xl font-bold text-slate-800">Shopping Cart</h2>
+                </div>
+                <button id="close-cart" class="p-2 hover:bg-slate-100 rounded-full transition-all duration-300 hover:scale-110">
+                    <svg class="h-5 w-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+                <div id="empty-cart" class="text-center py-20">
+                    <svg class="h-16 w-16 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <p class="text-slate-500 text-lg">Your cart is empty</p>
+                </div>
+                <div id="cart-items-list" class="space-y-4 hidden">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <!-- Cart Footer -->
+            <div id="cart-footer" class="border-t border-slate-200 p-6 hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-slate-800">Total:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-slate-800">€0.00</span>
+                </div>
+                <button class="w-full bg-slate-800 hover:bg-amber-500 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                    <span>Checkout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        body.modal-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="product-modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex">
+            <div class="flex flex-col md:flex-row w-full overflow-y-auto">
+                <!-- Product Image -->
+                <div class="md:w-1/2 flex-shrink-0">
+                    <div class="sticky top-0 z-10">
+                        <div class="relative">
+                            <img id="modal-image" src="/placeholder.svg" alt="" class="w-full h-64 md:h-96 object-cover">
+                            <button id="close-modal" class="absolute top-4 right-4 bg-white bg-opacity-90 hover:bg-opacity-100 p-2 rounded-full transition-all duration-300 hover:scale-110">
+                                <svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Details -->
+                <div class="md:w-1/2 p-8">
+                    <div class="mb-4">
+                        <span id="modal-category" class="inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-semibold"></span>
+                    </div>
+                    
+                    <h2 id="modal-title" class="text-3xl font-bold text-slate-800 mb-4"></h2>
+                    
+                    <div class="flex items-center mb-6">
+                        <div class="flex items-center mr-4">
+                            <div class="flex">
+                                <svg class="h-5 w-5 text-amber-400 fill-current" viewBox="0 0 24 24">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                </svg>
+                                <svg class="h-5 w-5 text-amber-400 fill-current" viewBox="0 0 24 24">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                </svg>
+                                <svg class="h-5 w-5 text-amber-400 fill-current" viewBox="0 0 24 24">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                </svg>
+                                <svg class="h-5 w-5 text-amber-400 fill-current" viewBox="0 0 24 24">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                </svg>
+                                <svg class="h-5 w-5 text-amber-400 fill-current" viewBox="0 0 24 24">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                </svg>
+                            </div>
+                            <span class="text-slate-500 text-sm ml-2">(4.9) • 127 reviews</span>
+                        </div>
+                    </div>
+                    
+                    <p id="modal-description" class="text-slate-600 mb-6 leading-relaxed"></p>
+                    
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-3">Features</h3>
+                        <ul id="modal-features" class="space-y-2 text-slate-600">
+                            <!-- Features will be dynamically inserted -->
+                        </ul>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <span id="modal-price" class="text-3xl font-bold text-slate-800"></span>
+                        <div class="flex items-center space-x-2 text-sm text-slate-500">
+                            <svg class="h-4 w-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>In Stock</span>
+                        </div>
+                    </div>
+                    
+                    <button id="modal-add-to-cart" class="w-full bg-slate-800 hover:bg-amber-500 text-white py-4 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 mb-4">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span>Add to Cart</span>
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <!-- Wishlist Button -->
+                        <button class="group relative flex items-center justify-center py-3 px-4 border border-slate-300 rounded-lg overflow-hidden transition-all duration-300 hover:border-rose-400 hover:shadow-md active:scale-95">
+                            <div class="absolute inset-0 bg-rose-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <svg class="h-6 w-6 text-slate-500 group-hover:text-rose-500 transition-all duration-300 transform group-hover:scale-110 group-active:scale-95" 
+                                 fill="none" 
+                                 stroke="currentColor" 
+                                 viewBox="0 0 24 24"
+                                 style="filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));">
+                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" 
+                                      class="transition-all duration-300 group-hover:stroke-[2.5]"/>
+                            </svg>
+                        </button>
+
+                        <!-- Share Button -->
+                        <button class="group relative flex items-center justify-center space-x-2 py-3 px-4 border border-slate-300 rounded-lg overflow-hidden transition-all duration-300 hover:border-indigo-400 hover:shadow-md active:scale-95">
+                            <div class="absolute inset-0 bg-indigo-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <svg class="h-6 w-6 text-slate-500 group-hover:text-indigo-500 transition-all duration-300 transform group-hover:scale-110 group-active:scale-95" 
+                                 fill="none" 
+                                 stroke="currentColor" 
+                                 viewBox="0 0 24 24"
+                                 style="filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));">
+                                <path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" 
+                                      class="transition-all duration-300 group-hover:stroke-[2.5]"/>
+                            </svg>
+                            <span class="relative text-slate-600 group-hover:text-indigo-600 font-medium transition-colors duration-300">Share</span>
+                        </button>
+                    </div>
+
+                    <!-- Scientific Information Section -->
+                    <div class="border-t border-gray-200 pt-6">
+                        <div class="space-y-6">
+                            <!-- Pharmacological Properties Section -->
+                            <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                                <div class="flex items-center mb-4">
+                                    <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                    </svg>
+                                    <h3 class="text-lg font-semibold text-gray-900">Pharmakologische Eigenschaften</h3>
+                                </div>
+                                <div class="space-y-4" id="pharmacological-properties">
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <h4 class="font-medium text-gray-900 mb-2">Rattenstudie (4 Wochen)</h4>
+                                        <div class="grid grid-cols-2 gap-4 text-sm">
+                                            <div>
+                                                <span class="text-gray-600">Dosierung:</span>
+                                                <span class="block font-medium text-gray-800">50mg/kg KG</span>
+                                            </div>
+                                            <div>
+                                                <span class="text-gray-600">Beobachtungen:</span>
+                                                <span class="block font-medium text-gray-800">Keine unerwünschten Effekte</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <h4 class="font-medium text-gray-900 mb-2">Dosis-Wirkung-Beziehung</h4>
+                                        <p class="text-sm text-gray-700">Therapeutische Breite: 10-100mg/kg KG</p>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <h4 class="font-medium text-gray-900 mb-2">Wirkungsmechanismus</h4>
+                                        <p class="text-sm text-gray-700 mb-3">Der Wirkstoff bindet selektiv an spezifische Rezeptoren und moduliert deren Aktivität.</p>
+                                        <img src="images/mechanism.png" alt="Wirkungsmechanismus" class="w-full rounded-lg" id="modal-mechanism-img">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Visual Data Section -->
+                            <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                                <div class="flex items-center mb-4">
+                                    <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                                    </svg>
+                                    <h3 class="text-lg font-semibold text-gray-900">Visuelle Daten</h3>
+                                </div>
+                                <div class="space-y-4" id="visual-data">
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <h4 class="font-medium text-gray-900 mb-2">Molekulare Struktur</h4>
+                                        <img src="images/molecule.png" alt="Molekulare Struktur" class="w-full rounded-lg" id="modal-molecule-img">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chemical Data Section -->
+                            <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                                <div class="flex items-center mb-4">
+                                    <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                                    </svg>
+                                    <h3 class="text-lg font-semibold text-gray-900">Chemische Daten</h3>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4" id="chemical-properties">
+                                    <div class="bg-gray-50 p-3 rounded">
+                                        <span class="text-sm text-gray-600">Summenformel:</span>
+                                        <span class="block font-medium text-gray-900" id="modal-formula">C8H10N4O2</span>
+                                    </div>
+                                    <div class="bg-gray-50 p-3 rounded">
+                                        <span class="text-sm text-gray-600">Molekulargewicht:</span>
+                                        <span class="block font-medium text-gray-900" id="modal-weight">194.19 g/mol</span>
+                                    </div>
+                                    <div class="bg-gray-50 p-3 rounded">
+                                        <span class="text-sm text-gray-600">Schmelzpunkt:</span>
+                                        <span class="block font-medium text-gray-900" id="modal-melting">235-238°C</span>
+                                    </div>
+                                    <div class="bg-gray-50 p-3 rounded">
+                                        <span class="text-sm text-gray-600">Löslichkeit:</span>
+                                        <span class="block font-medium text-gray-900" id="modal-solubility">20g/L (20°C)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Research Context Section -->
+                            <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                                <div class="flex items-center mb-4">
+                                    <svg class="h-6 w-6 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                                    </svg>
+                                    <h3 class="text-lg font-semibold text-gray-900">Forschungskontext</h3>
+                                </div>
+                                <div class="space-y-4" id="research-context">
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <h4 class="font-medium text-gray-900 mb-2">Einsatzgebiete</h4>
+                                        <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                                            <li>Neurobiologische Forschung</li>
+                                            <li>Stoffwechselstudien</li>
+                                            <li>Pharmazeutische Entwicklung</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded">
+                                        <h4 class="font-medium text-gray-900 mb-2">Aktuelle Studienlage</h4>
+                                        <p class="text-sm text-gray-600">Laufende klinische Studien in Phase II zur Untersuchung neuer Anwendungsgebiete.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Detail Modal -->
+    <div id="news-modal" class="news-modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col">
+            <div class="relative flex-shrink-0">
+                <img id="news-modal-image" src="/placeholder.svg" alt="" class="w-full h-64 object-cover rounded-t-2xl">
+                <button id="close-news-modal" class="absolute top-4 right-4 bg-white bg-opacity-90 hover:bg-opacity-100 p-2 rounded-full transition-all duration-300 hover:scale-110">
+                    <svg class="h-6 w-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-8 flex-1 overflow-y-auto">
+                <div class="mb-4">
+                    <span id="news-modal-category" class="inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-semibold"></span>
+                </div>
+                <h2 id="news-modal-title" class="text-3xl font-bold text-slate-800 mb-4"></h2>
+                <div class="flex items-center mb-6 text-slate-500 text-sm">
+                    <svg class="h-5 w-5 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span id="news-modal-date"></span>
+                </div>
+                <div id="news-modal-content" class="prose max-w-none text-slate-700 leading-relaxed">
+                    <!-- Full news content will be inserted here -->
+                </div>
+                <div class="mt-8 pt-6 border-t border-slate-200 text-sm text-slate-500">
+                    <p>For more information, please visit our official news page.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Add to Cart Success Notification -->
+    <div id="cart-notification" class="fixed top-20 right-[-400px] bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-500 z-50">
+        <div class="flex items-center space-x-2">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span class="font-medium">Added to cart!</span>
+        </div>
+    </div>
+
+    <script>
+        // Product data with enhanced details
+        const products = [
+            {
+                id: 1,
+                name: "Premium Wireless Headphones",
+                price: 299.99,
+                image: "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&w=800",
+                description: "High-quality wireless headphones with active noise cancellation and premium sound quality for the discerning audiophile. Experience crystal-clear audio with deep bass and crisp highs.",
+                category: "Electronics",
+                features: [
+                    "Active Noise Cancellation",
+                    "30-hour battery life",
+                    "Premium leather headband",
+                    "Bluetooth 5.0 connectivity",
+                    "Quick charge technology"
+                ]
+            },
+            {
+                id: 2,
+                name: "Luxury Leather Watch",
+                price: 549.99,
+                image: "https://images.pexels.com/photos/277390/pexels-photo-277390.jpeg?auto=compress&cs=tinysrgb&w=800",
+                description: "Handcrafted timepiece with genuine leather strap and Swiss movement. A perfect blend of tradition and modern elegance that complements any sophisticated wardrobe.",
+                category: "Accessories",
+                features: [
+                    "Swiss quartz movement",
+                    "Genuine Italian leather strap",
+                    "Sapphire crystal glass",
+                    "Water resistant to 100m",
+                    "Limited edition design"
+                ]
+            },
+            {
+                id: 3,
+                name: "Designer Sunglasses",
+                price: 189.99,
+                image: "https://images.pexels.com/photos/701877/pexels-photo-701877.jpeg?auto=compress&cs=tinysrgb&w=800",
+                description: "UV protection meets sophisticated style. Premium frames with polarized lenses for ultimate comfort and protection. Designed for the modern lifestyle.",
+                category: "Fashion",
+                features: [
+                    "100% UV protection",
+                    "Polarized lenses",
+                    "Lightweight titanium frame",
+                    "Anti-reflective coating",
+                    "Includes premium case"
+                ]
+            },
+            {
+                id: 4,
+                name: "Premium Leather Briefcase",
+                price: 429.99,
+                image: "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=800",
+                description: "Handcrafted Italian leather briefcase with modern functionality. Perfect for the professional who values both style and substance. Features multiple compartments and laptop protection.",
+                category: "Accessories",
+                features: [
+                    "Full-grain Italian leather",
+                    "Laptop compartment (up to 15\")",
+                    "Multiple organizational pockets",
+                    "Reinforced corners",
+                    "Lifetime craftsmanship warranty"
+                ]
+            }
+        ];
+
+        // News data
+        const newsData = [
+            {
+                id: 1,
+                title: "New Premium Collection Launch",
+                excerpt: "Discover our latest curated selection of luxury items, featuring exclusive designs from renowned artisans worldwide.",
+                fullContent: "<p>We are thrilled to announce the launch of our highly anticipated new premium collection. This collection represents the pinnacle of luxury and craftsmanship, featuring exclusive designs from renowned artisans worldwide. Each piece has been meticulously crafted using the finest materials, ensuring unparalleled quality and timeless elegance.</p><p>Highlights of the new collection include:</p><ul><li>Hand-stitched leather goods from Florence</li><li>Limited edition timepieces with Swiss movements</li><li>Sustainable fashion pieces made from organic materials</li><li>Artisan jewelry featuring ethically sourced gemstones</li></ul><p>We invite you to explore the collection and experience the future of luxury.</p>",
+                date: "2024-12-15",
+                weekday: "Sunday",
+                image: "https://images.pexels.com/photos/1884581/pexels-photo-1884581.jpeg?auto=compress&cs=tinysrgb&w=600",
+                category: "Product Launch"
+            },
+            {
+                id: 2,
+                title: "Sustainability Initiative",
+                excerpt: "Our commitment to eco-friendly luxury continues with new sustainable packaging and carbon-neutral shipping options.",
+                fullContent: "<p>At LUXE, sustainability is at the core of our values. We are proud to announce significant advancements in our eco-friendly initiatives. Our new packaging is made from 100% recycled and biodegradable materials, reducing our environmental footprint. Furthermore, we have partnered with leading logistics providers to offer carbon-neutral shipping options for all orders, offsetting emissions through certified environmental projects.</p><p>Our goal is to provide luxury products that not only enhance your lifestyle but also contribute positively to the planet. We believe that true luxury should never come at the expense of our environment.</p>",
+                date: "2024-12-10",
+                weekday: "Tuesday",
+                image: "https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=600",
+                category: "Sustainability"
+            },
+            {
+                id: 3,
+                title: "Artisan Spotlight Series",
+                excerpt: "Meet the master craftspeople behind our exclusive leather goods collection and learn about their traditional techniques.",
+                fullContent: "<p>In our ongoing Artisan Spotlight Series, we delve into the stories and techniques of the master craftspeople who bring our products to life. This month, we feature the skilled artisans behind our exclusive leather goods collection. Passed down through generations, their traditional techniques ensure that every leather piece is a work of art, combining durability with exquisite beauty.</p><p>From the careful selection of premium hides to the intricate hand-stitching, every step of the process is imbued with passion and precision. Learn more about their dedication to preserving ancient crafts while embracing modern design.</p>",
+                date: "2024-12-05",
+                weekday: "Thursday",
+                image: "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=600",
+                category: "Behind the Scenes"
+            },
+            {
+                id: 4,
+                title: "Holiday Gift Guide",
+                excerpt: "Find the perfect luxury gift for your loved ones with our curated selection of premium items for every occasion.",
+                fullContent: "<p>The holiday season is upon us, and finding the perfect gift can be a delightful challenge. Our comprehensive Holiday Gift Guide is here to inspire you, featuring a curated selection of premium items for every loved one and every occasion. Whether you're looking for a sophisticated accessory, a unique home decor piece, or a timeless classic, our guide offers thoughtful suggestions to make your gift-giving truly special.</p><p>Explore categories like 'Gifts for Her,' 'Gifts for Him,' 'Tech Enthusiast,' and 'Home & Living' to discover exquisite presents that will be cherished for years to come.</p>",
+                date: "2024-11-28",
+                weekday: "Thursday",
+                image: "https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=600",
+                category: "Gift Guide"
+            },
+            {
+                id: 5,
+                title: "Exclusive Member Benefits",
+                excerpt: "Join our VIP program and enjoy early access to new collections, exclusive discounts, and personalized styling services.",
+                fullContent: "<p>Elevate your LUXE experience by joining our exclusive VIP program. As a valued member, you'll unlock a world of unparalleled benefits designed to enhance your shopping journey. Enjoy early access to our highly anticipated new collections, ensuring you're among the first to discover and acquire the latest luxury items. Benefit from exclusive discounts and special promotions available only to our members.</p><p>Additionally, our VIP program offers personalized styling services, where our expert stylists provide tailored recommendations to complement your unique taste and lifestyle. Join today and immerse yourself in the ultimate luxury experience.</p>",
+                date: "2024-11-20",
+                weekday: "Wednesday",
+                image: "https://images.pexels.com/photos/1884581/pexels-photo-1884581.jpeg?auto=compress&cs=tinysrgb&w=600",
+                category: "Membership"
+            },
+            {
+                id: 6,
+                title: "Craftsmanship Excellence",
+                excerpt: "Explore the meticulous attention to detail that goes into every product, from initial design to final quality inspection.",
+                fullContent: "<p>At LUXE, craftsmanship is not just a process; it's a philosophy. We invite you to explore the meticulous attention to detail that goes into every single product we offer. From the initial design concept, where ideas are transformed into intricate sketches, to the selection of the finest raw materials, every step is executed with precision and passion.</p><p>Our skilled artisans employ time-honored techniques combined with innovative approaches to create pieces of exceptional quality. Each item undergoes rigorous quality inspection to ensure it meets our exacting standards before it reaches your hands. This unwavering commitment to craftsmanship excellence is what defines the LUXE difference.</p>",
+                date: "2024-11-15",
+                weekday: "Friday",
+                image: "https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=600",
+                category: "Quality"
+            }
+        ];
+
+        // Cart state
+        let cartItems = [];
+        let currentProduct = null; // Used for product modal
+        let currentNews = null; // Used for news modal
+
+        // DOM elements
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const closeCartButton = document.getElementById('close-cart');
+        const cartCount = document.getElementById('cart-count');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const emptyCart = document.getElementById('empty-cart');
+        const cartFooter = document.getElementById('cart-footer');
+        const cartTotal = document.getElementById('cart-total');
+        const productsGrid = document.getElementById('products-grid');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const productModal = document.getElementById('product-modal');
+        const closeModal = document.getElementById('close-modal');
+        const newsModal = document.getElementById('news-modal'); // New: News Modal
+        const closeNewsModalBtn = document.getElementById('close-news-modal'); // New: Close News Modal Button
+        const cartNotification = document.getElementById('cart-notification');
+
+        // Mobile menu functionality
+        let isMobileMenuOpen = false;
+        mobileMenuButton.addEventListener('click', () => {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            if (isMobileMenuOpen) {
+                mobileMenu.classList.add('open');
+                mobileMenuButton.classList.add('hamburger-open');
+            } else {
+                mobileMenu.classList.remove('open');
+                mobileMenuButton.classList.remove('hamburger-open');
+            }
+        });
+
+        // Product modal functionality
+        function openProductModal(product) {
+            // Prevent body scrolling
+            document.body.classList.add('modal-open');
+            
+            // Store current scroll position
+            document.body.style.top = `-${window.scrollY}px`;
+            
+            currentProduct = product;
+            document.getElementById('modal-image').src = product.image;
+            document.getElementById('modal-image').alt = product.name;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-description').textContent = product.description;
+            document.getElementById('modal-price').textContent = `€${product.price.toFixed(2)}`;
+            
+            const featuresContainer = document.getElementById('modal-features');
+            featuresContainer.innerHTML = product.features.map(feature => `
+                <li class="flex items-center">
+                    <svg class="h-4 w-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span>${feature}</span>
+                </li>
+            `).join('');
+            
+            productModal.classList.add('open');
+        }
+
+        function closeProductModal() {
+            productModal.classList.remove('open');
+            currentProduct = null;
+
+            // Re-enable body scrolling
+            const scrollY = document.body.style.top;
+            document.body.classList.remove('modal-open');
+            document.body.style.top = '';
+            window.scrollTo(0, parseInt(scrollY || '0') * -1);
+        }
+
+        // New: News modal functionality
+        function openNewsModal(news) {
+            // Prevent body scrolling
+            document.body.classList.add('modal-open');
+            document.body.style.top = `-${window.scrollY}px`;
+
+            currentNews = news;
+            document.getElementById('news-modal-image').src = news.image;
+            document.getElementById('news-modal-image').alt = news.title;
+            document.getElementById('news-modal-category').textContent = news.category;
+            document.getElementById('news-modal-title').textContent = news.title;
+            document.getElementById('news-modal-date').textContent = `${news.weekday}, ${new Date(news.date).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}`;
+            document.getElementById('news-modal-content').innerHTML = news.fullContent;
+
+            newsModal.classList.add('open');
+        }
+
+        function closeNewsModal() {
+            newsModal.classList.remove('open');
+            currentNews = null;
+
+            // Re-enable body scrolling
+            const scrollY = document.body.style.top;
+            document.body.classList.remove('modal-open');
+            document.body.style.top = '';
+            window.scrollTo(0, parseInt(scrollY || '0') * -1);
+        }
+
+
+        // Cart notification
+        function showCartNotification() {
+            cartNotification.style.transform = 'translateX(0)';
+            cartNotification.style.opacity = '1';
+            cartNotification.style.right = '2rem';
+            cartNotification.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+            setTimeout(() => {
+                cartNotification.style.transform = 'translateX(100%)';
+                cartNotification.style.opacity = '0';
+                cartNotification.style.right = '-400px';
+            }, 1200);
+        }
+
+        // Cart functionality
+        function updateCartUI() {
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Update cart count with animation
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.classList.remove('hidden');
+                cartCount.classList.add('animate-pulse-glow');
+            } else {
+                cartCount.classList.add('hidden');
+                cartCount.classList.remove('animate-pulse-glow');
+            }
+
+            // Update cart total
+            cartTotal.textContent = `€${totalPrice.toFixed(2)}`;
+
+            // Show/hide empty cart message
+            if (cartItems.length === 0) {
+                emptyCart.classList.remove('hidden');
+                cartItemsList.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+            } else {
+                emptyCart.classList.add('hidden');
+                cartItemsList.classList.remove('hidden');
+                cartFooter.classList.remove('hidden');
+            }
+
+            // Render cart items with animation
+            cartItemsList.innerHTML = cartItems.map(item => `
+                <div class="cart-item-enter flex items-center space-x-4 bg-slate-50 p-4 rounded-xl hover:bg-slate-100 transition-all duration-300">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h3 class="font-semibold text-slate-800 text-sm">${item.name}</h3>
+                        <p class="text-slate-600 text-sm">€${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="p-1 hover:bg-slate-200 rounded-full transition-all duration-300 hover:scale-110">
+                            <svg class="h-4 w-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                        <span class="font-semibold text-slate-800 w-8 text-center">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="p-1 hover:bg-slate-200 rounded-full transition-all duration-300 hover:scale-110">
+                            <svg class="h-4 w-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="p-1 hover:bg-red-100 text-red-500 rounded-full transition-all duration-300 hover:scale-110">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(product, button = null) {
+            const existingItem = cartItems.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cartItems.push({ ...product, quantity: 1 });
+            }
+            
+            // Animate the button
+            if (button) {
+                button.classList.add('add-to-cart-success');
+                setTimeout(() => {
+                    button.classList.remove('add-to-cart-success');
+                }, 600);
+            }
+            
+            // Animate cart icon
+            cartButton.classList.add('animate-cart-bounce');
+            setTimeout(() => {
+                cartButton.classList.remove('animate-cart-bounce');
+            }, 600);
+            
+            updateCartUI();
+            showCartNotification();
+        }
+
+        function updateQuantity(id, quantity) {
+            if (quantity <= 0) {
+                removeFromCart(id);
+                return;
+            }
+            const item = cartItems.find(item => item.id === id);
+            if (item) {
+                item.quantity = quantity;
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(id) {
+            cartItems = cartItems.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function openCart() {
+            cartSidebar.classList.add('open');
+            cartBackdrop.classList.add('open');
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('open');
+            cartBackdrop.classList.remove('open');
+        }
+
+        // Event listeners
+        cartButton.addEventListener('click', openCart);
+        closeCartButton.addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+        closeModal.addEventListener('click', closeProductModal);
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                closeProductModal();
+            }
+        });
+        // New: Event listeners for news modal
+        closeNewsModalBtn.addEventListener('click', closeNewsModal);
+        newsModal.addEventListener('click', (e) => {
+            if (e.target === newsModal) {
+                closeNewsModal();
+            }
+        });
+
+
+        // Modal add to cart
+        document.getElementById('modal-add-to-cart').addEventListener('click', () => {
+            if (currentProduct) {
+                addToCart(currentProduct, document.getElementById('modal-add-to-cart'));
+            }
+        });
+
+        // Render products
+        function renderProducts() {
+            productsGrid.innerHTML = products.map((product, index) => {
+                // Status für Banner (Demo: abwechselnd)
+                let status = 'available';
+                if (index % 3 === 1) status = 'available soon';
+                if (index % 3 === 2) status = 'out of stock';
+                let statusColor = '';
+                if (status === 'available') statusColor = 'bg-green-500';
+                if (status === 'available soon') statusColor = 'bg-amber-500';
+                if (status === 'out of stock') statusColor = 'bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900';
+                return `
+                <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden soft-glow animate-fade-in" style="animation-delay: ${index * 0.1}s;">
+                    <div class="relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 left-4">
+                            <span class="${statusColor} text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide shadow">${status}</span>
+                        </div>
+                        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="bg-white bg-opacity-90 p-2 rounded-full hover:bg-opacity-100 transition-all duration-300 hover:scale-110">
+                                <svg class="h-5 w-5 text-slate-600 hover:text-red-500 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <div class="flex items-center">
+                                ${[...Array(5)].map(() => `
+                                    <svg class="h-4 w-4 text-amber-400 fill-current" viewBox="0 0 24 24">
+                                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                                    </svg>
+                                `).join('')}
+                            </div>
+                            <span class="text-slate-500 text-sm ml-2">(4.9)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-amber-600 transition-colors duration-300">
+                            ${product.name}
+                        </h3>
+                        <p class="text-slate-600 mb-4 line-clamp-2 text-sm">
+                            ${product.description}
+                        </p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xl font-bold text-slate-800">
+                                €${product.price.toFixed(2)}
+                            </span>
+                            <button onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}, this)" class="group/btn bg-slate-800 hover:bg-amber-500 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 flex items-center space-x-2 text-sm">
+                                <svg class="h-5 w-5 group-hover/btn:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                </svg>
+                                <span>Add to Cart</span>
+                            </button>
+                        </div>
+                        <button onclick="openProductModal(${JSON.stringify(product).replace(/\"/g, '&quot;')})" class="w-full text-amber-600 group-hover:text-amber-700 font-semibold text-sm transition-all duration-300 flex items-center justify-center group">
+                            <a href="#" onclick="openProductModal(${JSON.stringify(product).replace(/\"/g, '&quot;')})" class="text-amber-600 group-hover:text-amber-700 font-semibold text-sm transition-all duration-300 flex items-center justify-center group no-underline">
+                                <span>Mehr Lesen</span>
+                                <svg class="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform duration-300 text-amber-600 group-hover:text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12,5 19,12 12,19"></polyline>
+                                </svg>
+                            </a>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // Render news
+        function renderNews() {
+            const newsGrid = document.getElementById('news-grid');
+            newsGrid.innerHTML = newsData.map((news, index) => `
+                <div class="news-card flex-shrink-0 w-80 bg-white rounded-2xl shadow-lg overflow-hidden soft-glow animate-fade-in" style="animation-delay: ${index * 0.1}s;">
+                    <div class="relative overflow-hidden">
+                        <img src="${news.image}" alt="${news.title}" class="w-full h-48 object-cover transition-transform duration-700 hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-amber-500 text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
+                                ${news.category}
+                            </span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <svg class="h-4 w-4 text-amber-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span class="text-slate-500 text-sm font-medium">
+                                ${news.weekday}, ${new Date(news.date).toLocaleDateString('de-DE', { 
+                                    day: '2-digit', 
+                                    month: 'long', 
+                                    year: 'numeric' 
+                                })}
+                            </span>
+                        </div>
+                        
+                        <h3 class="text-lg font-bold text-slate-800 mb-3 hover:text-amber-600 transition-colors duration-300">
+                            ${news.title}
+                        </h3>
+                        
+                        <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                            ${news.excerpt}
+                        </p>
+                        
+                        <button onclick="openNewsModal(${JSON.stringify(news).replace(/\"/g, '&quot;')})" class="group flex items-center text-amber-600 hover:text-amber-700 font-semibold text-sm transition-all duration-300">
+                            <span>Read More</span>
+                            <svg class="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12,5 19,12 12,19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // News scroll functionality
+        function initializeNewsScroll() {
+            const newsContainer = document.getElementById('news-container');
+            const scrollLeftBtn = document.getElementById('scroll-left');
+            const scrollRightBtn = document.getElementById('scroll-right');
+            
+            scrollLeftBtn.addEventListener('click', () => {
+                newsContainer.scrollBy({
+                    left: -320,
+                    behavior: 'smooth'
+                });
+            });
+            
+            scrollRightBtn.addEventListener('click', () => {
+                newsContainer.scrollBy({
+                    left: 320,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Update scroll button visibility
+            function updateScrollButtons() {
+                const { scrollLeft, scrollWidth, clientWidth } = newsContainer;
+                scrollLeftBtn.style.opacity = scrollLeft > 0 ? '1' : '0.5';
+                scrollRightBtn.style.opacity = scrollLeft < scrollWidth - clientWidth - 10 ? '1' : '0.5';
+            }
+            
+            newsContainer.addEventListener('scroll', updateScrollButtons);
+            updateScrollButtons();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (productModal.classList.contains('open')) {
+                    closeProductModal();
+                } else if (newsModal.classList.contains('open')) { // New: Close news modal on Escape
+                    closeNewsModal();
+                } else if (cartSidebar.classList.contains('open')) {
+                    closeCart();
+                } else if (isMobileMenuOpen) {
+                    mobileMenuButton.click();
+                }
+            }
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderNews();
+            initializeNewsScroll();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
